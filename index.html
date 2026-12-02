@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b32"><link rel="manifest" href="manifest.json">
+<title>J-WHITE LIMITED</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">JW</div><div><b>J-WHITE LIMITED</b><small>Money • Exchange • Transfers</small></div></div><button id="install" hidden>Install app</button></header>
+<main>
+<section class="hero"><div><small>YOUR EXCHANGE DESK</small><h1>Move money<br>with confidence.</h1><p>Manage exchange quotes and keep your transaction records in one place.</p></div><div class="balance"><small>BUSINESS RATE</small><strong id="heroRate">₦2.22</strong><span>1 XOF → NGN · editable in Settings</span></div></section>
+<nav><button class="tab active" data-tab="exchange">Exchange</button><button class="tab" data-tab="transactions">Transactions</button><button class="tab" data-tab="settings">Settings</button></nav>
+<section id="exchange" class="panel">
+<h2>Exchange calculator</h2><p class="muted">Prepare a quote. This does not move real money.</p>
+<div class="grid2"><label>From currency<select id="from"><option>XOF</option><option>NGN</option><option>GHS</option><option>XAF</option><option>USD</option><option>GBP</option><option>EUR</option></select></label><label>To currency<select id="to"><option>NGN</option><option>XOF</option><option>GHS</option><option>XAF</option><option>USD</option><option>GBP</option><option>EUR</option></select></label></div>
+<label>Amount to exchange<input id="amount" type="number" min="0" placeholder="Enter amount"></label>
+<div class="quote"><small>ESTIMATED CUSTOMER RECEIVES</small><strong id="result">₦0.00</strong><span id="fees">Enter an amount to calculate</span></div>
+<label>Customer / reference (optional)<input id="customer" placeholder="Customer name or reference"></label>
+<button class="primary" id="save">Save transaction record</button>
+<div class="notice">Quotes use the rates saved in Settings. Confirm the rate and fees with the customer before accepting payment.</div>
+</section>
+<section id="transactions" class="panel" hidden><div class="sectionhead"><div><h2>Transactions</h2><p class="muted">Records saved on this device</p></div><button id="export" class="secondary">Export CSV</button></div><div id="txlist" class="empty">No transactions yet.</div></section>
+<section id="settings" class="panel" hidden><h2>Rates & fees</h2><p class="muted">Set your customer exchange rates. These are manual business rates, not live market rates.</p><div id="rates"></div><h3>Fees</h3><label>Wave fee (%)<input id="wave" type="number" step="0.01"></label><label>NGN transfer fee (%)<input id="ngnfee" type="number" step="0.01"></label><button id="saveSettings" class="primary">Save settings</button><p id="saved" class="muted"></p><div class="notice warning">Admin settings are not password-protected in this starter version. Do not store customer identity documents, passwords, bank credentials or sensitive financial data here.</div></section>
+<footer>J-WHITE LIMITED · Private exchange management tool</footer>
+</main><script src="app.js"></script>
+</body></html>
